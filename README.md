@@ -1,0 +1,100 @@
+# Olist Commercial Performance Analysis
+
+A data analytics portfolio project exploring delivered item-value proxy, product-category performance, customer-state patterns, cancellations, and recorded freight signals in Olist's Brazilian e-commerce dataset.
+
+## Business question
+
+> Which product categories and customer regions drive delivered sales-value proxy, and where do cancellations or high recorded freight values identify areas leadership should investigate?
+
+## Executive summary
+
+- The dataset contains **99,441 orders**, including **96,478 delivered** and **625 canceled** orders. The overall cancellation rate is **0.63%**.
+- Delivered item-value proxy totals **R$13,221,498.11**.
+- Recorded freight on delivered items totals **R$2,198,275.64**. That's **16.63%** of delivered item value; it is an investigation signal, not a margin measure.
+- **São Paulo (SP)** contributes **R$5,067,633.16**, approximately **38.3%** of delivered item value.
+- **Health & beauty** is the largest category by delivered item value, at **R$1,233,131.72** or **9.33%** of the total.
+- The displayed Jan–Dec 2017 cancellation trend peaks at **1.23% in March 2017**.
+
+## Dashboard
+
+The Power BI report includes three pages in the main navigation:
+
+1. **Overview** — headline measures, category and state comparisons, and investigation signals.
+2. **Category Performance** — category value, freight intensity, and item-linked cancellation comparisons.
+3. **Regions & Trends** — monthly order and cancellation trends, plus customer-state detail.
+
+A hidden **Category Details** page is available through drill-through from a category in Category Performance. It shows category-specific measures, a monthly trend, and a customer-state breakdown. The main pages have synced purchase-month, product-category, and customer-state slicers, with a Reset filters button. Monthly report visuals focus on Jan–Dec 2017.
+
+## Report screenshots
+
+### Overview
+![Overview report page](reports/screenshots/overview.png)
+
+### Category Performance
+![Category Performance report page](reports/screenshots/category_performance.png)
+
+### Regions & Trends
+![Regions & Trends report page](reports/screenshots/regions_trends.png)
+
+### Category Details — Health & beauty
+![Category Details drill-through page](reports/screenshots/category_details_health_beauty.png)
+
+## Key category results
+
+| Category | Delivered item-value proxy | Share of delivered value | Recorded freight / item value |
+|---|---:|---:|---:|
+| Health & beauty | R$1,233,131.72 | 9.33% | 14.51% |
+| Watches & gifts | R$1,166,176.98 | 8.82% | 8.42% |
+| Bed bath table | R$1,023,434.76 | 7.74% | 19.72% |
+| Sports & leisure | R$954,852.55 | 7.22% | 17.11% |
+| Computers & accessories | R$888,724.61 | 6.72% | 16.20% |
+
+## Key customer-state results
+
+| Customer state | Delivered item-value proxy |
+|---|---:|
+| SP | R$5,067,633.16 |
+| RJ | R$1,759,651.13 |
+| MG | R$1,552,481.83 |
+| RS | R$728,897.47 |
+| PR | R$666,063.51 |
+
+## Areas to investigate
+
+- Recorded freight-to-item-value ratios are above the **16.63%** overall benchmark for Office furniture (**25.01%**), Furniture décor (**23.65%**), and Housewares (**23.19%**). Validate actual carrier charges, routes, item mix, and other operating details before taking action.
+- Within the displayed top-five categories by canceled-order count, Toys has a **0.80%** item-linked cancellation rate (**31 of 3,886 orders**). This is a prompt for further investigation, not evidence of a cause.
+- **164 of 625 canceled orders** have no item records. They cannot be assigned to a product category or included in item-linked category/state cancellation comparisons.
+- The monthly cancellation chart uses Jan–Dec 2017. A display guardrail suppresses rate values for months with fewer than 100 orders; this is not a universal statistical threshold.
+
+## Data model and metric definitions
+
+The Power BI model relates `dim_customers` to `fact_orders`, `fact_orders` to `fact_order_items`, `dim_products` to `fact_order_items`, and `dim_date` to `fact_orders`. Relationships use single-direction filtering.
+
+- **Delivered item-value proxy:** Sum of item prices for delivered orders. It is not verified recognized revenue.
+- **Recorded freight:** Sum of recorded freight values for delivered item lines. It is not confirmed actual carrier expense.
+- **Freight-to-item-value ratio:** Delivered recorded freight divided by delivered item value. It is not profit or margin.
+- **All-order cancellation rate:** Canceled orders divided by all orders, including canceled orders without item records.
+- **Category cancellation rate:** Distinct canceled orders with recorded item lines divided by distinct item-linked orders in the selected category. Orders can contain multiple categories, so category order counts can overlap.
+- **Delivered category orders:** Distinct delivered orders containing the selected category; the same order may be counted in more than one category.
+
+The order-level cancellation measure and the item-linked category cancellation measure answer different questions and use different denominators.
+
+## Validation and interpretation
+
+Payment totals were used as a validation cross-check, not as the definition of delivered item value. One delivered order lacked a payment total; among the compared delivered orders, 383 differed from item-plus-freight totals by more than R$0.01. The aggregate payment and item-plus-freight totals were close, but the differences were not fully explained. For this reason, item price is described as a **proxy**, not verified revenue.
+
+Findings are descriptive. The dataset does not provide the complete cost, margin, or operational context needed to prove why cancellations or high recorded freight ratios occur.
+
+## Tools and project files
+
+- **Python and pandas** — data auditing, preparation, and validation.
+- **MySQL 8.0 and SQL** — relational data work and checks.
+- **Power BI Desktop and DAX** — data model, measures, interactive report.
+
+The Power BI file is `powerbi/Olist_Commercial_Performance.pbix`. Python scripts are in `src/`, with SQL work in `sql/`.
+
+## Dataset attribution and responsible sharing
+
+Source: [Brazilian E-Commerce Public Dataset by Olist on Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
+
+The original CSV files are kept locally under `data/raw/olist/` and should not be included in a public repository. Follow the source dataset's current terms, and do not publish credentials, secrets, or local virtual-environment files.
