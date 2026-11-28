@@ -91,7 +91,7 @@ Findings are descriptive. The dataset does not provide the complete cost, margin
 - **MySQL 8.0 and SQL** — relational data work and checks.
 - **Power BI Desktop and DAX** — data model, measures, interactive report.
 
-The Power BI file is `powerbi/Olist_Commercial_Performance.pbix`. Python scripts are in `src/`, with SQL work in `sql/`.
+The Power BI Desktop file is retained locally and is not included in this public repository; dashboard screenshots are provided for review.
 
 ## Dataset attribution and responsible sharing
 
