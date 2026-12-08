@@ -12,7 +12,7 @@ A data analytics portfolio project exploring delivered item-value proxy, product
 - Delivered item-value proxy totals **R$13,221,498.11**.
 - Recorded freight on delivered items totals **R$2,198,275.64**. That's **16.63%** of delivered item value; it is an investigation signal, not a margin measure.
 - **São Paulo (SP)** contributes **R$5,067,633.16**, approximately **38.3%** of delivered item value.
-- **Health & beauty** is the largest category by delivered item value, at **R$1,233,131.72** or **9.33%** of the total.
+- **Health & beauty** is the largest category by delivered item value, at **R$1,233,131.72** or **9.33%** of the total. The top five categories together   contribute **39.8%**.
 - The displayed Jan–Dec 2017 cancellation trend peaks at **1.23% in March 2017**.
 
 ## Dashboard
