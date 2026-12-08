@@ -68,7 +68,7 @@ A hidden **Category Details** page is available through drill-through from a cat
 
 ## Data model and metric definitions
 
-The Power BI model relates `dim_customers` to `fact_orders`, `fact_orders` to `fact_order_items`, `dim_products` to `fact_order_items`, and `dim_date` to `fact_orders`. Relationships use single-direction filtering.
+The Power BI model contains `fact_orders`, `fact_order_items`, `dim_customers`, `dim_products`, and `dim_date`. Relationships use single-direction filtering: `dim_customers` and `dim_date` filter `fact_orders`; `fact_orders` filters `fact_order_items`; and `dim_products` filters `fact_order_items`. The MySQL schema in `sql/00_schema.sql` defines `dim_orders`, `dim_customers`, `dim_products`, `dim_sellers`, and `fact_order_items`; it does not define `fact_orders` or `dim_date`.
 
 - **Delivered item-value proxy:** Sum of item prices for delivered orders. It is not verified recognized revenue.
 - **Recorded freight:** Sum of recorded freight values for delivered item lines. It is not confirmed actual carrier expense.
@@ -92,6 +92,17 @@ Findings are descriptive. The dataset does not provide the complete cost, margin
 - **Power BI Desktop and DAX** — data model, measures, interactive report.
 
 The Power BI Desktop file is retained locally and is not included in this public repository; dashboard screenshots are provided for review.
+
+## SQL analysis
+
+Analysis queries use the `olist_commercial_analysis` MySQL database.
+
+| File | What it covers | Techniques |
+|---|---|---|
+| `sql/00_schema.sql` | Creates the database and five MySQL tables | Primary keys, foreign keys, indexes |
+| `sql/01_category_performance.sql` | Category value, share of total, freight intensity, and cancellations | CTEs, joins, conditional aggregation, `SUM() OVER()` for share of total |
+| `sql/02_monthly_performance.sql` | Monthly orders, cancellations, delivered item-value proxy, and recorded freight | CTEs, `LEFT JOIN`, conditional aggregation |
+| `sql/03_regional_performance.sql` | Customer-state results, including cancellation rates among orders with item records | CTEs, joins, conditional aggregation, `COUNT(DISTINCT CASE...)` |
 
 ## Dataset attribution and responsible sharing
 
