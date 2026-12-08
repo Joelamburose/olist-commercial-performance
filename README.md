@@ -9,10 +9,14 @@ A data analytics portfolio project exploring delivered item-value proxy, product
 ## Executive summary
 
 - The dataset contains **99,441 orders**, including **96,478 delivered** and **625 canceled** orders. The overall cancellation rate is **0.63%**.
+  
 - Delivered item-value proxy totals **R$13,221,498.11**.
+  
 - Recorded freight on delivered items totals **R$2,198,275.64**. That's **16.63%** of delivered item value; it is an investigation signal, not a margin measure.
 - **São Paulo (SP)** contributes **R$5,067,633.16**, approximately **38.3%** of delivered item value.
+  
 - **Health & beauty** is the largest category by delivered item value, at **R$1,233,131.72** or **9.33%** of the total. The top five categories together   contribute **39.8%**.
+  
 - The displayed Jan–Dec 2017 cancellation trend peaks at **1.23% in March 2017**.
 
 ## Dashboard
@@ -108,6 +112,7 @@ Public repository files:
 After downloading the Kaggle CSVs into `data/raw/olist/`, the published scripts `01_audit_raw.py`, `05_profile_commercial_data.py`, `06_reconcile_payments.py`, `07_diagnose_payment_differences.py`, `09_audit_dimension_joins.py`, `10_prepare_analysis_tables.py`, and `17_reconcile_state_values.py` can be run with pandas alone. Run `06_reconcile_payments.py` before `07_diagnose_payment_differences.py`.
 
 These are selected scripts, not a complete end-to-end workflow. The original CSV files, MySQL loading scripts `11–16`, and Power BI Desktop file are not included. The SQL queries require a populated database, so database loading and refreshing the Power BI report cannot be reproduced from this repository alone. Dashboard screenshots are provided for review.
+
 ## SQL analysis
 
 Analysis queries use the `olist_commercial_analysis` MySQL database.
