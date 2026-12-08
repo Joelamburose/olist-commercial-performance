@@ -68,7 +68,7 @@ A hidden **Category Details** page is available through drill-through from a cat
 
 ## Data model and metric definitions
 
-The Power BI model contains `fact_orders`, `fact_order_items`, `dim_customers`, `dim_products`, and `dim_date`. Relationships use single-direction filtering: `dim_customers` and `dim_date` filter `fact_orders`; `fact_orders` filters `fact_order_items`; and `dim_products` filters `fact_order_items`. The MySQL schema in `sql/00_schema.sql` defines `dim_orders`, `dim_customers`, `dim_products`, `dim_sellers`, and `fact_order_items`; it does not define `fact_orders` or `dim_date`.
+The Power BI model contains `fact_orders`, `fact_order_items`, `dim_customers`, `dim_products`, and `dim_date`. Relationships use single-direction filtering: `dim_customers` and `dim_date` filter `fact_orders`; `fact_orders` filters `fact_order_items`; and `dim_products` filters `fact_order_items`. The MySQL schema in `sql/00_schema.sql` defines `dim_orders`, `dim_customers`, `dim_products`, `dim_sellers`, and `fact_order_items`; it does not create `fact_orders` or `dim_date`.
 
 - **Delivered item-value proxy:** Sum of item prices for delivered orders. It is not verified recognized revenue.
 - **Recorded freight:** Sum of recorded freight values for delivered item lines. It is not confirmed actual carrier expense.
