@@ -124,3 +124,7 @@ Analysis queries use the `olist_commercial_analysis` MySQL database.
 Source: [Brazilian E-Commerce Public Dataset by Olist on Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
 
 The original CSV files are kept locally under `data/raw/olist/` and should not be included in a public repository. Follow the source dataset's current terms, and do not publish credentials, secrets, or local virtual-environment files.
+
+## Author
+
+**Joel Amburose** · [LinkedIn](https://www.linkedin.com/in/joel-amburose-36124a424) · [Email](mailto:joelamburose@gmail.com)
