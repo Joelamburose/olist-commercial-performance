@@ -92,7 +92,7 @@ Findings are descriptive. The dataset does not provide the complete cost, margin
 - **Power BI Desktop and DAX** — data model, measures, and interactive report.
 
 Public repository files:
-- `requirements.txt` — lists `pandas` and `mysql-connector-python`.
+- `requirements.txt` — lists `pandas`, the dependency used by the published Python scripts.
 - `sql/` — schema and category, monthly, and regional analysis queries; see [SQL analysis](#sql-analysis).
 - `src/` — selected Python scripts:
   - `01_audit_raw.py` — audits raw data files.
