@@ -96,3 +96,4 @@ output_file = REPORTS_DIR / "commercial_status_profile.csv"
 summary.to_csv(output_file, index=False)
 
 print(f"\nSaved report: {output_file}")
+
