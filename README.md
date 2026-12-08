@@ -87,12 +87,27 @@ Findings are descriptive. The dataset does not provide the complete cost, margin
 
 ## Tools and project files
 
-- **Python and pandas** — data auditing, preparation, and validation.
-- **MySQL 8.0 and SQL** — relational data work and checks.
-- **Power BI Desktop and DAX** — data model, measures, interactive report.
+## Tools and repository contents
 
-The Power BI Desktop file is retained locally and is not included in this public repository; dashboard screenshots are provided for review.
+- **Python and pandas** — data auditing, profiling, table preparation, and validation.
+- **MySQL 8.0** — database schema and analytical queries.
+- **Power BI Desktop and DAX** — data model, measures, and interactive report.
 
+Public repository files:
+- `requirements.txt` — lists `pandas` and `mysql-connector-python`.
+- `sql/` — schema and category, monthly, and regional analysis queries; see [SQL analysis](#sql-analysis).
+- `src/` — selected Python scripts:
+  - `01_audit_raw.py` — audits raw data files.
+  - `05_profile_commercial_data.py` — profiles commercial data.
+  - `06_reconcile_payments.py` and `07_diagnose_payment_differences.py` — cross-check payment totals and examine differences.
+  - `09_audit_dimension_joins.py` — checks dimension-join coverage.
+  - `10_prepare_analysis_tables.py` — prepares analysis tables.
+  - `17_reconcile_state_values.py` — reconciles state-level values.
+- `reports/screenshots/` — dashboard screenshots.
+
+### Reproducibility
+
+This repository contains selected Python scripts, not the complete end-to-end workflow. The original CSV files, MySQL loading scripts `11–16`, and Power BI Desktop file are not included. The SQL analysis queries require a populated database, so the full data-preparation, loading, and dashboard-refresh process cannot be reproduced from this repository alone. Screenshots are provided for report review.
 ## SQL analysis
 
 Analysis queries use the `olist_commercial_analysis` MySQL database.
