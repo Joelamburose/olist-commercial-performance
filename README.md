@@ -24,7 +24,9 @@ A data analytics portfolio project exploring delivered item-value proxy, product
 The Power BI report includes three pages in the main navigation:
 
 1. **Overview** — headline measures, category and state comparisons, and investigation signals.
+
 2. **Category Performance** — category value, freight intensity, and item-linked cancellation comparisons.
+
 3. **Regions & Trends** — monthly order and cancellation trends, plus customer-state detail.
 
 A hidden **Category Details** page is available through drill-through from a category in Category Performance. It shows category-specific measures, a monthly trend, and a customer-state breakdown. The main pages have synced purchase-month, product-category, and customer-state slicers, with a Reset filters button. Monthly report visuals focus on Jan–Dec 2017.
@@ -66,8 +68,11 @@ A hidden **Category Details** page is available through drill-through from a cat
 ## Areas to investigate
 
 - **Geographic concentration.** São Paulo contributes about **38.3%** of delivered item-value proxy. Track its share over time and assess targeted growth opportunities in other states to diversify regional contribution. São Paulo is Brazil's most populous state; this analysis does not benchmark value against population, so the concentration alone does not establish over-reliance.
+
 - **Freight intensity.** Recorded freight-to-item-value ratios exceed the **16.63%** overall benchmark in Office furniture (**25.01%**), Furniture décor (**23.65%**), and Housewares (**23.19%**). Validate actual carrier charges, routes, item mix, and other operating details before taking action.
+
 - **Cancellation coverage gap.** **164 of 625 canceled orders** have no item records. They cannot be assigned to a product category or included in item-linked category/state cancellation comparisons.
+
 - **Monthly display guardrail.** The monthly cancellation chart covers Jan–Dec 2017 and suppresses rate values for months with fewer than 100 orders. This is a display choice, not a universal statistical threshold.
 
 ## Data model and metric definitions
@@ -75,10 +80,15 @@ A hidden **Category Details** page is available through drill-through from a cat
 The Power BI model uses `fact_orders`, imported through Power Query from Olist's `olist_orders_dataset.csv`, and `dim_date`, a DAX calculated table built with `CALENDAR` across the minimum and maximum nonblank `fact_orders[Purchase Date]`. The date table includes date, year, month number, month, year-month, and year-month sort columns. Relationships use single-direction filtering: `dim_customers` and `dim_date` filter `fact_orders`; `fact_orders` filters `fact_order_items`; and `dim_products` filters `fact_order_items`. The MySQL schema in `sql/00_schema.sql` defines `dim_orders`, `dim_customers`, `dim_products`, `dim_sellers`, and `fact_order_items`; it does not create the Power BI `fact_orders` or `dim_date` tables.
 
 - **Delivered item-value proxy:** Sum of item prices for delivered orders. It is not verified recognized revenue.
+
 - **Recorded freight:** Sum of recorded freight values for delivered item lines. It is not confirmed actual carrier expense.
+
 - **Freight-to-item-value ratio:** Delivered recorded freight divided by delivered item value. It is not profit or margin.
+
 - **All-order cancellation rate:** Canceled orders divided by all orders, including canceled orders without item records.
+
 - **Category cancellation rate:** Distinct canceled orders with recorded item lines divided by distinct item-linked orders in the selected category. Orders can contain multiple categories, so category order counts can overlap.
+
 - **Delivered category orders:** Distinct delivered orders containing the selected category; the same order may be counted in more than one category.
 
 The order-level cancellation measure and the item-linked category cancellation measure answer different questions and use different denominators.
@@ -92,7 +102,9 @@ Findings are descriptive. The dataset does not provide the complete cost, margin
 ## Tools and repository contents
 
 - **Python and pandas** — data auditing, profiling, table preparation, and validation.
+
 - **MySQL 8.0** — database schema and analytical queries.
+
 - **Power BI Desktop and DAX** — data model, measures, and interactive report.
 
 Public repository files:
