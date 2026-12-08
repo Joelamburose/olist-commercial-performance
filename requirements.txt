@@ -1,2 +1,1 @@
 pandas
-mysql-connector-python
