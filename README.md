@@ -85,8 +85,6 @@ Payment totals were used as a validation cross-check, not as the definition of d
 
 Findings are descriptive. The dataset does not provide the complete cost, margin, or operational context needed to prove why cancellations or high recorded freight ratios occur.
 
-## Tools and project files
-
 ## Tools and repository contents
 
 - **Python and pandas** — data auditing, profiling, table preparation, and validation.
@@ -107,7 +105,9 @@ Public repository files:
 
 ### Reproducibility
 
-This repository contains selected Python scripts, not the complete end-to-end workflow. The original CSV files, MySQL loading scripts `11–16`, and Power BI Desktop file are not included. The SQL analysis queries require a populated database, so the full data-preparation, loading, and dashboard-refresh process cannot be reproduced from this repository alone. Screenshots are provided for report review.
+After downloading the Kaggle CSVs into `data/raw/olist/`, the published scripts `01_audit_raw.py`, `05_profile_commercial_data.py`, `06_reconcile_payments.py`, `07_diagnose_payment_differences.py`, `09_audit_dimension_joins.py`, `10_prepare_analysis_tables.py`, and `17_reconcile_state_values.py` can be run with pandas alone. Run `06_reconcile_payments.py` before `07_diagnose_payment_differences.py`.
+
+These are selected scripts, not a complete end-to-end workflow. The original CSV files, MySQL loading scripts `11–16`, and Power BI Desktop file are not included. The SQL queries require a populated database, so database loading and refreshing the Power BI report cannot be reproduced from this repository alone. Dashboard screenshots are provided for review.
 ## SQL analysis
 
 Analysis queries use the `olist_commercial_analysis` MySQL database.
@@ -123,7 +123,7 @@ Analysis queries use the `olist_commercial_analysis` MySQL database.
 
 Source: [Brazilian E-Commerce Public Dataset by Olist on Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
 
-The original CSV files are kept locally under `data/raw/olist/` and should not be included in a public repository. Follow the source dataset's current terms, and do not publish credentials, secrets, or local virtual-environment files.
+The raw CSV files are not included in this repository. Download them from Kaggle (link above) and follow the dataset's terms of use.
 
 ## Author
 
