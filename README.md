@@ -61,10 +61,10 @@ A hidden **Category Details** page is available through drill-through from a cat
 
 ## Areas to investigate
 
-- Recorded freight-to-item-value ratios are above the **16.63%** overall benchmark for Office furniture (**25.01%**), Furniture décor (**23.65%**), and Housewares (**23.19%**). Validate actual carrier charges, routes, item mix, and other operating details before taking action.
-- Within the displayed top-five categories by canceled-order count, Toys has a **0.80%** item-linked cancellation rate (**31 of 3,886 orders**). This is a prompt for further investigation, not evidence of a cause.
-- **164 of 625 canceled orders** have no item records. They cannot be assigned to a product category or included in item-linked category/state cancellation comparisons.
-- The monthly cancellation chart uses Jan–Dec 2017. A display guardrail suppresses rate values for months with fewer than 100 orders; this is not a universal statistical threshold.
+- **Geographic concentration.** São Paulo contributes about **38.3%** of delivered item-value proxy. Track its share over time and assess targeted growth opportunities in other states to diversify regional contribution. São Paulo is Brazil's most populous state; this analysis does not benchmark value against population, so the concentration alone does not establish over-reliance.
+- **Freight intensity.** Recorded freight-to-item-value ratios exceed the **16.63%** overall benchmark in Office furniture (**25.01%**), Furniture décor (**23.65%**), and Housewares (**23.19%**). Validate actual carrier charges, routes, item mix, and other operating details before taking action.
+- **Cancellation coverage gap.** **164 of 625 canceled orders** have no item records. They cannot be assigned to a product category or included in item-linked category/state cancellation comparisons.
+- **Monthly display guardrail.** The monthly cancellation chart covers Jan–Dec 2017 and suppresses rate values for months with fewer than 100 orders. This is a display choice, not a universal statistical threshold.
 
 ## Data model and metric definitions
 
