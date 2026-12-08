@@ -62,3 +62,4 @@ SELECT
 FROM orders_by_month
 GROUP BY purchase_month
 ORDER BY purchase_month;
+
